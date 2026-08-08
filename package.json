@@ -1,6 +1,8 @@
 {
-  "name": "CQRS ",
+  "name": "cqrs",
   "private": true,
+  "type": "module",
+  "packageManager": "npm@11.9.0",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -8,22 +10,24 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "devDependencies": {
+    "@types/node": "^26.2.0",
+    "drizzle-kit": "^1.0.0-rc.4",
     "prettier": "^3.7.4",
+    "tsx": "^4.23.11",
     "turbo": "^2.10.9",
     "typescript": "5.9.2"
   },
   "engines": {
     "node": ">=18"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "npm",
-      "version": "11.9.0"
-    }
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4"
+  }
 }
